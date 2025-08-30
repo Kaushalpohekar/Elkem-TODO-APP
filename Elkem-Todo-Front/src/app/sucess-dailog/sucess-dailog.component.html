@@ -1,0 +1,25 @@
+<div class="close-icon" (click)="closeMessage()">
+  <svg viewBox="0 0 24 24">
+    <path d="M18 6 L6 18 M6 6 L18 18" stroke="black" stroke-width="2" />
+  </svg>
+</div>
+
+
+<div class="success-message" *ngIf="task && taskDetails">
+  <div class="success-icon">
+    <svg viewBox="0 0 24 24">
+      <path d="M20.5 5.9L9 17.4l-5.5-5.5" />
+    </svg>
+  </div>
+  <p>Successfully Done</p>
+  <div >
+    <p>
+      The task <span class="bold-title">{{ task.name || task.Schedule_Equipment }}</span> for the month of <span class="bold-title">{{ month }}</span> has been successfully completed.
+      It was completed by <span class="bold-title">{{ taskDetails?.Responsibility }}</span> and approved by <span class="bold-title">{{task.Owner || task.admin_name}}</span>.
+    </p>
+    <p>
+      Remark: {{taskDetails?.remark}}
+    </p>
+    <img [src]="taskDetails?.upload || '../../assets/img/404.jpg'" alt="User Image" class="img-fluid" (click)="viewUpload(taskDetails)" />
+  </div>
+</div>

@@ -1,0 +1,106 @@
+-- Create Database
+CREATE DATABASE IF NOT EXISTS CSP CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE CSP;
+
+-- Table 1: users
+CREATE TABLE `users` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userid` VARCHAR(50) NOT NULL,
+  `fullname` VARCHAR(255) NOT NULL,
+  `contactno` VARCHAR(20) NOT NULL,
+  `usertype` VARCHAR(20) NOT NULL,
+  `personalemail` VARCHAR(255) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `verificationtoken` TEXT,
+  `verified` INT NOT NULL DEFAULT 0,
+  `block` INT DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_userid` (`userid`),
+  CONSTRAINT `chk_verified` CHECK (`verified` IN (0,1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Table 2: approval
+CREATE TABLE `approval` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `task` VARCHAR(100) DEFAULT NULL,
+  `Frequency` VARCHAR(50) DEFAULT NULL,
+  `Month` VARCHAR(50) DEFAULT NULL,
+  `Year` INT NOT NULL,
+  `Responsibility` VARCHAR(100) DEFAULT NULL,
+  `Email` VARCHAR(100) DEFAULT NULL,
+  `Mob` VARCHAR(20) DEFAULT NULL,
+  `admin_email` VARCHAR(100) DEFAULT NULL,
+  `approval_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `remark` TEXT,
+  `upload` LONGTEXT,
+  `status` INT DEFAULT 1,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Table 3: schedule
+CREATE TABLE `schedule` (
+  `Sr_No` INT NOT NULL AUTO_INCREMENT,
+  `Schedule_Equipment` VARCHAR(100) DEFAULT NULL,
+  `admin_name` VARCHAR(100) DEFAULT NULL,
+  `Frequency` VARCHAR(50) DEFAULT NULL,
+  `Jan` INT DEFAULT NULL,
+  `Feb` INT DEFAULT NULL,
+  `Mar` INT DEFAULT NULL,
+  `Apr` INT DEFAULT NULL,
+  `May` INT DEFAULT NULL,
+  `Jun` INT DEFAULT NULL,
+  `Jul` INT DEFAULT NULL,
+  `Aug` INT DEFAULT NULL,
+  `Sep` INT DEFAULT NULL,
+  `Oct` INT DEFAULT NULL,
+  `Nov` INT DEFAULT NULL,
+  `December` INT DEFAULT NULL,
+  `Responsibility` VARCHAR(100) DEFAULT NULL,
+  `Email` VARCHAR(100) DEFAULT NULL,
+  `Mob` VARCHAR(20) DEFAULT NULL,
+  `admin_email` VARCHAR(100) DEFAULT NULL,
+  `Comments` VARCHAR(255) DEFAULT NULL,
+  `Scheduled_DateTime` DATE NOT NULL,
+  `Inserted_DateTime` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`Sr_No`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Table 4: time_based_task
+CREATE TABLE `time_based_task` (
+  `Task_id` INT NOT NULL AUTO_INCREMENT,
+  `Task` VARCHAR(100) DEFAULT NULL,
+  `Frequency` VARCHAR(50) DEFAULT NULL,
+  `Inserted_DateTime` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `Email` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`Task_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Table 5: time_based_subtask
+CREATE TABLE `time_based_subtask` (
+  `Subtask_id` INT NOT NULL AUTO_INCREMENT,
+  `Task_id` INT NOT NULL,
+  `Schedule_Equipment` VARCHAR(100) DEFAULT NULL,
+  `admin_name` VARCHAR(100) DEFAULT NULL,
+  `Frequency` VARCHAR(50) DEFAULT NULL,
+  `Jan` INT DEFAULT NULL,
+  `Feb` INT DEFAULT NULL,
+  `Mar` INT DEFAULT NULL,
+  `Apr` INT DEFAULT NULL,
+  `May` INT DEFAULT NULL,
+  `Jun` INT DEFAULT NULL,
+  `Jul` INT DEFAULT NULL,
+  `Aug` INT DEFAULT NULL,
+  `Sep` INT DEFAULT NULL,
+  `Oct` INT DEFAULT NULL,
+  `Nov` INT DEFAULT NULL,
+  `December` INT DEFAULT NULL,
+  `Responsibility` VARCHAR(100) DEFAULT NULL,
+  `Email` VARCHAR(100) DEFAULT NULL,
+  `Mob` VARCHAR(20) DEFAULT NULL,
+  `admin_email` VARCHAR(100) DEFAULT NULL,
+  `Comments` VARCHAR(255) DEFAULT NULL,
+  `Inserted_DateTime` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`Subtask_id`),
+  KEY `fk_task_id` (`Task_id`),
+  CONSTRAINT `fk_subtask_to_task` FOREIGN KEY (`Task_id`) REFERENCES `time_based_task` (`Task_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
